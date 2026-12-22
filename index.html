@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>rzepuś AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">✦</div><div><strong>rzepuś AI</strong><small>Twój asystent</small></div></div>
+      <button class="new-chat" id="newChat">＋ Nowa rozmowa</button>
+      <p class="side-label">TWOJE ROZMOWY</p>
+      <div id="chatHistory" class="history"></div>
+      <div class="sidebar-bottom">Wersja 0.1 · tryb demonstracyjny</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Otwórz menu">☰</button>
+        <div><strong>rzepuś</strong><span class="status-dot"></span></div>
+        <button class="clear-button" id="clearChat">Wyczyść</button>
+      </header>
+
+      <section class="conversation" id="conversation" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <h1>W czym mogę Ci pomóc?</h1>
+          <p>Jestem rzepuś – Twój osobisty asystent.</p>
+          <div class="suggestions">
+            <button class="suggestion">Wyjaśnij mi trudny temat</button>
+            <button class="suggestion">Pomóż mi napisać tekst</button>
+            <button class="suggestion">Wymyśl ciekawy projekt</button>
+          </div>
+        </div>
+      </section>
+
+      <form class="composer" id="chatForm">
+        <label class="sr-only" for="messageInput">Wiadomość</label>
+        <textarea id="messageInput" rows="1" placeholder="Napisz wiadomość do rzepusia..." required></textarea>
+        <button class="send-button" type="submit" aria-label="Wyślij wiadomość">➤</button>
+        <p>To wersja demonstracyjna – odpowiedzi nie są jeszcze generowane przez prawdziwy model AI.</p>
+      </form>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

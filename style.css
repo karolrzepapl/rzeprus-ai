@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
+body { margin: 0; background: #0b1120; color: #e5e7eb; }
+button, textarea { font: inherit; }
+.app { min-height: 100vh; display: flex; }
+.sidebar { width: 260px; background: #111827; border-right: 1px solid #263244; padding: 22px 16px; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 11px; margin: 3px 4px 28px; }
+.brand strong { display: block; font-size: 17px; }
+.brand small { color: #94a3b8; font-size: 12px; }
+.logo, .welcome-icon { display: grid; place-items: center; color: white; background: linear-gradient(135deg,#3b82f6,#7c3aed); border-radius: 13px; }
+.logo { width: 40px; height: 40px; font-size: 23px; }
+.new-chat, .suggestion { border: 1px solid #344256; background: #1b2638; color: #e5e7eb; border-radius: 12px; padding: 12px; cursor: pointer; text-align: left; }
+.new-chat:hover, .suggestion:hover { background: #26354b; }
+.side-label { margin: 28px 8px 10px; color: #8190a5; font-size: 10px; letter-spacing: 1.3px; }
+.history { display: grid; gap: 5px; }
+.history-item { border: 0; border-radius: 8px; padding: 10px; color: #b8c3d3; background: transparent; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; }
+.history-item:hover { background: #1f2b3d; }
+.sidebar-bottom { margin-top: auto; padding: 12px 5px 0; color: #718096; font-size: 11px; }
+.main { min-width: 0; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+.topbar { height: 66px; padding: 0 25px; border-bottom: 1px solid #202b3b; display: flex; align-items: center; justify-content: space-between; }
+.topbar strong { font-size: 15px; }
+.status-dot { display: inline-block; width: 7px; height: 7px; margin-left: 9px; border-radius: 50%; background: #22c55e; }
+.clear-button, .menu-button { color: #9eacc0; background: transparent; border: 0; cursor: pointer; padding: 8px; }
+.menu-button { display: none; }
+.conversation { width: min(850px, 100%); margin: 0 auto; padding: 35px 24px 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.welcome { margin: auto; text-align: center; max-width: 600px; }
+.welcome-icon { width: 54px; height: 54px; margin: 0 auto 20px; font-size: 28px; }
+.welcome h1 { font-size: clamp(25px,4vw,36px); margin: 0 0 10px; letter-spacing: -1px; }
+.welcome p { color: #9aa8bb; margin: 0 0 25px; }
+.suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+.suggestion { font-size: 12px; padding: 10px 12px; }
+.message { display: flex; gap: 12px; align-items: flex-start; }
+.message.user { justify-content: flex-end; }
+.message-bubble { max-width: min(75%, 650px); padding: 13px 16px; border-radius: 16px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.message.assistant .message-bubble { background: #182437; border: 1px solid #2a394f; }
+.message.user .message-bubble { background: #2457bd; color: white; }
+.avatar { flex: 0 0 30px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; background: #344a70; font-size: 13px; }
+.composer { position: sticky; bottom: 0; width: min(850px, 100%); margin: 0 auto; padding: 12px 24px 22px; background: linear-gradient(transparent,#0b1120 16%); }
+.composer textarea { display: block; width: 100%; min-height: 58px; max-height: 180px; resize: vertical; padding: 17px 58px 17px 17px; border: 1px solid #35445a; border-radius: 17px; outline: none; color: #f1f5f9; background: #151f30; }
+.composer textarea:focus { border-color: #5689ed; }
+.send-button { position: absolute; right: 35px; top: 21px; width: 38px; height: 38px; border: 0; border-radius: 11px; background: #3478ed; color: white; cursor: pointer; font-size: 18px; }
+.composer p { margin: 8px 0 0; color: #718096; font-size: 10px; text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 700px) {
+  .sidebar { position: fixed; z-index: 5; inset: 0 auto 0 0; transform: translateX(-100%); transition: transform .2s ease; box-shadow: 12px 0 30px #0006; }
+  .sidebar.open { transform: translateX(0); }
+  .menu-button { display: block; }
+  .topbar { padding: 0 14px; }
+  .conversation { padding: 25px 15px 15px; }
+  .composer { padding: 10px 14px 18px; }
+  .send-button { right: 25px; }
+  .message-bubble { max-width: 86%; }
+}
