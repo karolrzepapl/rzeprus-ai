@@ -1,26 +1,57 @@
+
 <!doctype html>
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111827">
-  <title>rzepuś AI</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>Rzepuś AI 2.0</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app">
+
     <aside class="sidebar">
-      <div class="brand"><div class="logo">✦</div><div><strong>rzepuś AI</strong><small>Twój asystent</small></div></div>
+      <div class="brand">
+        <div class="logo">✦</div>
+        <div>
+          <strong>rzepuś AI</strong>
+          <small>Wersja 2.0</small>
+        </div>
+      </div>
+
       <button class="new-chat" id="newChat">＋ Nowa rozmowa</button>
+
       <p class="side-label">TWOJE ROZMOWY</p>
       <div id="chatHistory" class="history"></div>
-      <div class="sidebar-bottom">Wersja 0.1 · tryb demonstracyjny</div>
+
+      <div class="sidebar-section">
+        <p class="side-label">AGENCi AI</p>
+        <button class="agent-button active" data-agent="general">✦ Ogólny</button>
+        <button class="agent-button" data-agent="business">▣ Firmowy</button>
+        <button class="agent-button" data-agent="gym">↗ Treningowy</button>
+        <button class="agent-button" data-agent="building">⌂ Budowlany</button>
+        <button class="agent-button" data-agent="chef">♨ Kulinarny</button>
+        <button class="agent-button" data-agent="school">▤ Uczeń i rodzic</button>
+        <button class="agent-button" data-agent="casual">☻ Ziomek</button>
+        <button class="agent-button" data-agent="coding">⌘ Programista</button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button class="settings-button" id="settingsButton">⚙ Ustawienia</button>
+        <small>Rzepuś AI 2.0</small>
+      </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
         <button class="menu-button" id="menuButton" aria-label="Otwórz menu">☰</button>
-        <div><strong>rzepuś</strong><span class="status-dot"></span></div>
+
+        <div class="topbar-title">
+          <strong>rzepuś AI</strong>
+          <span class="status-dot"></span>
+        </div>
+
         <button class="clear-button" id="clearChat">Wyczyść</button>
       </header>
 
@@ -28,7 +59,8 @@
         <div class="welcome" id="welcome">
           <div class="welcome-icon">✦</div>
           <h1>W czym mogę Ci pomóc?</h1>
-          <p>Jestem rzepuś – Twój osobisty asystent.</p>
+          <p>Jestem Rzepuś – Twój osobisty asystent AI.</p>
+
           <div class="suggestions">
             <button class="suggestion">Wyjaśnij mi trudny temat</button>
             <button class="suggestion">Pomóż mi napisać tekst</button>
@@ -39,12 +71,14 @@
 
       <form class="composer" id="chatForm">
         <label class="sr-only" for="messageInput">Wiadomość</label>
-        <textarea id="messageInput" rows="1" placeholder="Napisz wiadomość do rzepusia..." required></textarea>
+        <textarea id="messageInput" rows="1"
+          placeholder="Napisz wiadomość do Rzepusia..." required></textarea>
         <button class="send-button" type="submit" aria-label="Wyślij wiadomość">➤</button>
-        <p>To wersja demonstracyjna – odpowiedzi nie są jeszcze generowane przez prawdziwy model AI.</p>
+        <p>Rzepuś AI 2.0 · Twój osobisty asystent</p>
       </form>
     </main>
   </div>
-  <script src="script.js"></script>
+
+  <script type="module" src="./script.js"></script>
 </body>
 </html>
