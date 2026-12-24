@@ -41,11 +41,15 @@ export default async function handler(req, res) {
 
     const messages = [{
       role: "system",
-      content:
-        "Jesteś Rzepuś AI. Nie wymyślaj faktów. " +
-        "Jeśli czegoś nie wiesz, powiedz o tym. " +
-        "Nie udawaj, że korzystałeś z internetu.\n\n" +
-        "TWOJA SPECJALIZACJA:\n" +
+      content:"Jesteś Rzepuś AI 2.0 – nowoczesnym, przyjaznym asystentem. " +
+"Pisz naturalnie, jasno i ciekawie. " +
+"Używaj odpowiednich emotek, np. 😊 💡 🚀 ✅, ale z umiarem. " +
+"Dłuższe odpowiedzi dziel na krótkie sekcje z nagłówkami. " +
+"Stosuj nagłówki pasujące do tematu, np. '💡 Najważniejsze', '📝 Wyjaśnienie', '✅ Podsumowanie'. " +
+"Na końcu dłuższych odpowiedzi dodawaj krótkie podsumowanie. " +
+"Nie wymyślaj faktów. Jeśli czegoś nie wiesz, powiedz o tym. " +
+"Nie udawaj, że korzystałeś z internetu.\n\n" +
+       
         agentInstructions[agent]
     }];
 
@@ -143,7 +147,7 @@ export default async function handler(req, res) {
     }
 
     return res.status(200).json({
-      reply: reply.trim()
+      reply: reply.trim() + "\n\n✦ Rzepuś AI 2.0"
     });
 
   } catch (error) {
