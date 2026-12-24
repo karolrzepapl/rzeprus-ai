@@ -4,8 +4,56 @@ const conversation = document.querySelector("#conversation");
 const welcome = document.querySelector("#welcome");
 const historyList = document.querySelector("#chatHistory");
 
-const chats = [];
-let currentChat = [];
+const agents = {
+  general: {
+    name: "Ogólny",
+    instruction: "Jesteś ogólnym asystentem Rzepuś AI. Odpowiadasz na różne pytania jasno, rzetelnie i po polsku."
+  },
+
+  business: {
+    name: "Firmowy",
+    instruction: "Jesteś asystentem biznesowym. Pomagasz w planowaniu firm, organizacji pracy, marketingu i przedsiębiorczości."
+  },
+
+  gym: {
+    name: "Treningowy",
+    instruction: "Jesteś asystentem treningowym. Wyjaśniasz technikę ćwiczeń, regenerację i bezpieczne zasady treningu. Dopasowujesz porady do wieku użytkownika."
+  },
+
+  building: {
+    name: "Budowlany",
+    instruction: "Jesteś asystentem budowlanym. Wyjaśniasz materiały, narzędzia, technologie i podstawy prac budowlanych. Podkreślasz zasady bezpieczeństwa."
+  },
+
+  chef: {
+    name: "Kulinarny",
+    instruction: "Jesteś asystentem kulinarnym. Pomagasz w przepisach, gotowaniu i poznawaniu składników."
+  },
+
+  school: {
+    name: "Uczeń i rodzic",
+    instruction: "Jesteś asystentem edukacyjnym. Pomagasz w nauce, wyjaśniasz trudne tematy i wspierasz rodziców."
+  },
+
+  casual: {
+    name: "Ziomek",
+    instruction: "Jesteś swobodnym asystentem. Odpowiadasz krótko, naturalnie i przyjaźnie, ale nadal rzeczowo."
+  },
+
+  coding: {
+    name: "Programista",
+    instruction: "Jesteś ekspertem od programowania. Pomagasz pisać, analizować i naprawiać kod. Wyjaśniasz rozwiązania krok po kroku."
+  }
+};
+
+let activeAgent = "general";
+const agentChats = {};
+
+Object.keys(agents).forEach(id => {
+  agentChats[id] = [];
+});
+
+let currentChat = agentChats[activeAgent];
 let waiting = false;
 
 function addMessage(text, role) {
@@ -44,16 +92,37 @@ function saveCurrentChat() {
   renderHistory();
 }
 
+
+const chatHistories = {};
+
+Object.keys(agents).forEach(id => {
+  chatHistories[id] = [];
+});
+
+function saveCurrentChat() {
+  if (!currentChat.length) return;
+
+  chatHistories[activeAgent].unshift({
+    title: currentChat.find(m => m.role === "user")?.text.slice(0, 34) || "Nowa rozmowa",
+    messages: [...currentChat]
+  });
+
+  currentChat = [];
+  agentChats[activeAgent] = currentChat;
+  renderHistory();
+}
+
 function renderHistory() {
   historyList.replaceChildren();
 
-  chats.forEach((chat) => {
+  chatHistories[activeAgent].forEach((chat, index) => {
     const button = document.createElement("button");
     button.className = "history-item";
     button.textContent = chat.title;
 
     button.addEventListener("click", () => {
       currentChat = [...chat.messages];
+      agentChats[activeAgent] = currentChat;
       conversation.replaceChildren();
 
       chat.messages.forEach(message => {
@@ -80,8 +149,9 @@ async function sendMessage() {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        messages: currentChat
-      })
+        agent: activeAgent,
+       messages: currentChat
+     })
     });
 
     const data = await response.json();
@@ -166,5 +236,42 @@ document.querySelectorAll(".suggestion").forEach(button => {
   button.addEventListener("click", () => {
     input.value = button.textContent;
     input.focus();
+  });
+});
+
+
+document.querySelectorAll(".agent-button").forEach(button => {
+  button.addEventListener("click", () => {
+    if (waiting) return;
+
+    saveCurrentChat();
+
+    activeAgent = button.dataset.agent;
+    currentChat = agentChats[activeAgent];
+
+    document.querySelectorAll(".agent-button").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    conversation.replaceChildren();
+
+    if (currentChat.length) {
+      currentChat.forEach(message => {
+        addMessage(message.text, message.role);
+      });
+    } else {
+      const intro = document.createElement("div");
+      intro.className = "welcome";
+      intro.innerHTML = `
+        <div class="welcome-icon">✦</div>
+        <h1>${agents[activeAgent].name}</h1>
+        <p>Witaj! Jestem Twoim agentem AI. W czym mogę pomóc?</p>
+      `;
+      conversation.appendChild(intro);
+    }
+
+    renderHistory();
   });
 });
