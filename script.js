@@ -80,11 +80,38 @@ function addMessage(text, role) {
   return row;
 }
 
+const STORAGE_KEY = "rzepus_ai_chats";
+
 const chatHistories = {};
 
 Object.keys(agents).forEach(id => {
   chatHistories[id] = [];
 });
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    chatHistories,
+    agentChats
+  }));
+}
+
+// Wczytywanie zapisanych rozmów
+try {
+  const savedData = JSON.parse(
+    localStorage.getItem(STORAGE_KEY) || "null"
+  );
+
+  if (savedData) {
+    Object.keys(agents).forEach(id => {
+      chatHistories[id] = savedData.chatHistories?.[id] || [];
+      agentChats[id] = savedData.agentChats?.[id] || [];
+    });
+  }
+} catch (error) {
+  console.error("Nie udało się wczytać historii:", error);
+}
+
+currentChat = agentChats[activeAgent];
 
 function saveCurrentChat() {
   if (!currentChat.length) return;
@@ -96,8 +123,42 @@ function saveCurrentChat() {
 
   currentChat = [];
   agentChats[activeAgent] = currentChat;
+
+  saveData();
   renderHistory();
 }
+
+function renderHistory() {
+  historyList.replaceChildren();
+
+  chatHistories[activeAgent].forEach((chat, index) => {
+    const button = document.createElement("button");
+    button.className = "history-item";
+    button.textContent = chat.title;
+
+    button.addEventListener("click", () => {
+      currentChat = [...chat.messages];
+      agentChats[activeAgent] = currentChat;
+
+      conversation.replaceChildren();
+
+      chat.messages.forEach(message => {
+        addMessage(message.text, message.role);
+      });
+
+      saveData();
+    });
+
+    historyList.appendChild(button);
+  });
+}
+
+// Przywracanie ostatniej rozmowy po odświeżeniu strony
+currentChat.forEach(message => {
+  addMessage(message.text, message.role);
+});
+
+renderHistory();
 
 function renderHistory() {
   historyList.replaceChildren();
@@ -160,6 +221,9 @@ async function sendMessage() {
       role: "assistant"
     });
 
+    agentChats[activeAgent] = currentChat;
+    saveData();
+
   } catch (error) {
     loading.remove();
 
@@ -187,6 +251,9 @@ form.addEventListener("submit", async event => {
     text: message,
     role: "user"
   });
+
+    agentChats[activeAgent] = currentChat;
+    saveData();
 
   input.value = "";
 
