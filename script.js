@@ -160,27 +160,6 @@ currentChat.forEach(message => {
 
 renderHistory();
 
-function renderHistory() {
-  historyList.replaceChildren();
-
-  chatHistories[activeAgent].forEach((chat, index) => {
-    const button = document.createElement("button");
-    button.className = "history-item";
-    button.textContent = chat.title;
-
-    button.addEventListener("click", () => {
-      currentChat = [...chat.messages];
-      agentChats[activeAgent] = currentChat;
-      conversation.replaceChildren();
-
-      chat.messages.forEach(message => {
-        addMessage(message.text, message.role);
-      });
-    });
-
-    historyList.appendChild(button);
-  });
-}
 
 async function sendMessage() {
   if (waiting) return;
