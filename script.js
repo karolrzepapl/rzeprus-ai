@@ -80,19 +80,6 @@ function addMessage(text, role) {
   return row;
 }
 
-function saveCurrentChat() {
-  if (!currentChat.length) return;
-
-  chats.unshift({
-    title: currentChat[0].text.slice(0, 34),
-    messages: [...currentChat]
-  });
-
-  currentChat = [];
-  renderHistory();
-}
-
-
 const chatHistories = {};
 
 Object.keys(agents).forEach(id => {
