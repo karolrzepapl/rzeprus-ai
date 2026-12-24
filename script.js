@@ -82,6 +82,45 @@ function addMessage(text, role) {
 
 const STORAGE_KEY = "rzepus_ai_chats";
 
+const MEMORY_KEY = "rzepus_ai_shared_memory";
+
+let sharedMemory = [];
+
+function saveSharedMemory() {
+  localStorage.setItem(
+    MEMORY_KEY,
+    JSON.stringify(sharedMemory)
+  );
+}
+
+function rememberMessage(text, role, agent) {
+  sharedMemory.push({
+    text,
+    role,
+    agent,
+    date: new Date().toISOString()
+  });
+
+  // Zachowujemy maksymalnie 100 ostatnich wiadomości
+  if (sharedMemory.length > 100) {
+    sharedMemory = sharedMemory.slice(-100);
+  }
+
+  saveSharedMemory();
+}
+
+function loadSharedMemory() {
+  try {
+    sharedMemory = JSON.parse(
+      localStorage.getItem(MEMORY_KEY) || "[]"
+    );
+  } catch (error) {
+    sharedMemory = [];
+  }
+}
+
+loadSharedMemory();
+
 const chatHistories = {};
 
 Object.keys(agents).forEach(id => {
@@ -177,8 +216,9 @@ async function sendMessage() {
       },
       body: JSON.stringify({
         agent: activeAgent,
-       messages: currentChat
-     })
+        messages: currentChat,
+       memory: sharedMemory.slice(-20)
+      })
     });
 
     const data = await response.json();
@@ -237,6 +277,13 @@ form.addEventListener("submit", async event => {
   input.value = "";
 
   await sendMessage();
+});
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    form.requestSubmit();
+  }
 });
 
 document.querySelector("#newChat").addEventListener("click", () => {
