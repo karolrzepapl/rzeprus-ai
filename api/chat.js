@@ -48,6 +48,8 @@ export default async function handler(req, res) {
 "Stosuj nagłówki pasujące do tematu, np. '💡 Najważniejsze', '📝 Wyjaśnienie', '✅ Podsumowanie'. " +
 "Na końcu dłuższych odpowiedzi dodawaj krótkie podsumowanie. " +
 "Nie wymyślaj faktów. Jeśli czegoś nie wiesz, powiedz o tym. " +
+"Nie używaj znaków Markdown takich jak #, *, **, _, ani nagłówków z kratką. " +
+"Pisz zwykłym tekstem, używaj krótkich nagłówków z emotkami i czytelnych odstępów. " +
 "Nie udawaj, że korzystałeś z internetu.\n\n" +
        
         agentInstructions[agent]
